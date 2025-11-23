@@ -1,0 +1,71 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Zerk K browser</title>  
+    <style>  
+        body {  
+            font-family: Arial, sans-serif;  
+            background-color: #f4f4f9;  
+            padding: 20px;  
+        }  
+        input[type="text"] {  
+            padding: 10px;  
+            width: 300px;  
+            font-size: 14px;  
+        }  
+        button {  
+            padding: 10px 20px;  
+            font-size: 14px;  
+            background-color: #00A4DB;  
+            color: white;  
+            border: none;  
+            cursor: pointer;  
+        }  
+        button:hover {  
+            background-color: #0077B5;  
+        }  
+        h1 {  
+            font-size: 24px;  
+            color: #569CD6;  
+        }  
+        footer {  
+            text-align: center;  
+            font-size: 10px;  
+            color: #999;  
+        }  
+    </style>  
+</head>  
+<body>  <h1>Zerk K browser </h1>  
+
+<form id="searchForm">  
+    <input type="text" id="searchInput" placeholder="Enter URL or Search Term" required>  
+    <button type="submit">Search</button>  
+</form>  
+
+<footer>  
+    Powered by Duck duck go   
+</footer>  
+
+<script>  
+    const form = document.getElementById('searchForm');  
+    form.addEventListener('submit', function(event) {  
+        event.preventDefault(); // Ngăn form reload trang  
+        let query = document.getElementById('searchInput').value.trim();  
+        if (!query) {  
+            alert("Please enter a valid URL or search term.");  
+            return;  
+        }  
+
+        // Nếu không phải URL, tìm kiếm DuckDuckGo  
+        if (!query.startsWith("http://") && !query.startsWith("https://")) {  
+            query = "https://duckduckgo.com/?q=" + encodeURIComponent(query);  
+        }  
+
+        // Mở trang mới  
+        window.open(query, "_blank");  
+    });  
+</script>
+
+</body>  
+</html>
